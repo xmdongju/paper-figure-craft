@@ -6,7 +6,7 @@
     - Zero rounded-card AI flowcharts (keep sharp architectural boxes rx="0"–"1" & swimlanes/gates)
     - Zero internal "注："/"出典："/"Source:" footers inside the SVG canvas (place below manuscript caption)
     - Content-driven canvas aspect ratio (adjust width/height/viewBox per figure)
-    - Restrained scholarly palette (#111111, #1F4E78, #444444, #6C757D, #FFFFFF)
+    - Restrained NPG / Paul Tol muted palette (#1F2328, #2A5C8A, #B83A2D, #2E8B77, #4B5563, #FFFFFF)
     - 100% opaque #FFFFFF label masks (never translucent) when labels cross lines
     - Econ/Mgmt/Social Science serif chain: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif
     - (For Japanese geography / CNS sans-serif track, switch CSS font-family to 'Arial', 'Yu Gothic', 'Noto Sans JP', sans-serif; never use Microsoft YaHei on scholarly serif figures)
@@ -24,7 +24,7 @@
       <path d="M 1 1.8 L 9 5 L 1 8.2 z" fill="#111111"/>
     </marker>
     <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.8 L 9 5 L 1 8.2 z" fill="#6C757D"/>
+      <path d="M 1 1.8 L 9 5 L 1 8.2 z" fill="#4B5563"/>
     </marker>
   </defs>
 
@@ -40,13 +40,13 @@
   <text x="120" y="121" text-anchor="middle" class="node-sub">Proposal &amp; measurement</text>
 
   <!-- Dashed governance/control boundary (kept strictly clear of labels) -->
-  <line x1="360" y1="44" x2="360" y2="196" stroke="#1F4E78" stroke-width="1.05" stroke-dasharray="5,4"/>
+  <line x1="360" y1="44" x2="360" y2="196" stroke="#2A5C8A" stroke-width="1.05" stroke-dasharray="5,4"/>
   <!-- 100% opaque white mask behind boundary label -->
   <rect x="298" y="176" width="124" height="18" fill="#FFFFFF"/>
   <text x="360" y="189" text-anchor="middle" class="axis-lbl">Control-gate boundary</text>
 
   <!-- Right node: Independent Gatekeeper (sharp corner rx="0", dashed muted border) -->
-  <rect x="516" y="72" width="168" height="72" rx="0" fill="#FFFFFF" stroke="#1F4E78" stroke-width="1.0" stroke-dasharray="4,3"/>
+  <rect x="516" y="72" width="168" height="72" rx="0" fill="#FFFFFF" stroke="#2A5C8A" stroke-width="1.0" stroke-dasharray="4,3"/>
   <text x="600" y="102" text-anchor="middle" class="node-ttl">Certification Unit</text>
   <text x="600" y="121" text-anchor="middle" class="node-sub">Direct test &amp; sign-off</text>
 
@@ -56,7 +56,7 @@
   <text x="360" y="84" text-anchor="middle" class="edge-lbl">Formal submission</text>
 
   <!-- Reverse feedback arrow (muted dashed) -->
-  <line x1="506" y1="126" x2="212" y2="126" stroke="#6C757D" stroke-width="1.05" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/>
+  <line x1="506" y1="126" x2="212" y2="126" stroke="#4B5563" stroke-width="1.05" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/>
   <rect x="292" y="132" width="136" height="16" fill="#FFFFFF"/>
   <text x="360" y="144" text-anchor="middle" class="edge-lbl">Audit trace / rejection</text>
 </svg>

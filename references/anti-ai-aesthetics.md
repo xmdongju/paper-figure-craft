@@ -10,7 +10,7 @@ Human-authored academic figures look calm, sparse, and structurally tailored to 
 |---|---|---|
 | 1 | **Gray/pastel summary cards** (`rect fill="#FAFAFA"` with 3–5 `・` bullet sentences tucked under a chart) | **Zero prose boxes inside figures.** Put analytical commentary in the manuscript body and concise source attribution in an 8–9 pt note below the caption. |
 | 2 | **Identical poster frames across every figure** (e.g., all 6 figures stamped as `880px` wide with top/bottom black rules and a gray center divider) | **Content-driven geometry.** Compact mechanisms (`740×195`) stay slim; cross-sections (`760×236`) stay airy; quantitative charts come natively from Matplotlib (`5.8" × 3.2"` or `8.8" × 3.2"`). |
-| 3 | **Pastel boxes, rounded shadows, colored pills, gradient fills** | **Restrained monochrome or muted journal palette** (`#111111`, `#1F4E78`, `#8C3B2B`, `#2D6A4F`, `#6C757D` on pure `#FFFFFF`); crisp thin `0.75–1.2 pt` strokes, zero drop shadows or gradients. |
+| 3 | **Pastel boxes, rounded shadows, colored pills, gradient fills, harsh black outlines on gray fills** | **Restrained monochrome or NPG/Paul Tol muted palette** (`#2A5C8A`, `#B83A2D`, `#2E8B77`, `#4B5563`, `#D97706` on pure `#FFFFFF`); pair light fills (`#E6ECF2`) with thin `#94A3B8` (`0.6 pt`) edges, zero drop shadows or gradients. |
 | 4 | **Decorative glyphs & callout banners** (`▼`, `●`, `※`, `◀ 阻害 / 促進 ▶`, `空間帰結：...`, `結論：...`) | **Pure data + plain typography.** Let direction, sign (`+14` vs `-18`), and clean panel headers speak without visual shouting. |
 | 5 | **Two-line subtitles explaining every panel** + duplicated figure titles inside the SVG | **One crisp panel header** like `(a) 东亚家族企业控制权集中度` (`loc='left'`). Never put `図1　...` / `图1 ...` inside the graphic — the manuscript caption owns the figure number and title. |
 | 6 | **Hand-coded SVG bar charts or timelines** (fake ticks, unequal time intervals spaced equally, crooked alignments) | **Always render quantitative data in Matplotlib / R.** True coordinate scales, real minor/major ticks, automatic axis padding. |
@@ -28,7 +28,7 @@ Human-authored academic figures look calm, sparse, and structurally tailored to 
 Drawn from `garrettj403/SciencePlots`, Nicolas Rougier's *Scientific Visualization: Python + Matplotlib*, *Nature* Research Figure Guide, and *JFE / JCF / 经济研究 / 管理世界* conventions:
 
 1. **Choose the right style preset for the venue**:
-   - **Economics / Accounting / Management / Social Science default**: [resources/econ-mgmt-serif-cjk.mplstyle](../resources/econ-mgmt-serif-cjk.mplstyle) (`#FFFFFF` background, `Times New Roman` + `Noto Serif SC`/`Source Han Serif SC`/`SimSun`, `STIX` math, `8.5–9.5 pt` regular print scale, inward ticks, `0.75 pt` `#111111` L-shaped spines, optional `#E2E2E2` `0.45 pt` dashed grid, muted colorblind-safe cycle `111111, 1F4E78, 8C3B2B, 2D6A4F, 6C757D` + linestyle cycle, `savefig.dpi: 600`).
+   - **Economics / Accounting / Management / Social Science default**: [resources/econ-mgmt-serif-cjk.mplstyle](../resources/econ-mgmt-serif-cjk.mplstyle) (`#FFFFFF` background, `Times New Roman` + `Noto Serif SC`/`Source Han Serif SC`/`SimSun`, `STIX` math, `8.5–9.5 pt` regular print scale, inward ticks, `0.75 pt` `#111111` L-shaped spines, optional `#E2E2E2` `0.45 pt` dashed grid, refined colorblind-safe cycle `2A5C8A, B83A2D, 2E8B77, 4B5563, D97706` + linestyle cycle, `savefig.dpi: 600`).
    - **B&W laser-print / Japanese geography**: [resources/academic-mono-cjk.mplstyle](../resources/academic-mono-cjk.mplstyle).
    - **CNS / STEM color journals**: [resources/nature-clean.mplstyle](../resources/nature-clean.mplstyle).
 2. **Replace chunky vertical bars with Cleveland dot plots & coefficient dot-and-CI plots**:
@@ -39,7 +39,7 @@ Drawn from `garrettj403/SciencePlots`, Nicolas Rougier's *Scientific Visualizati
 4. **No double-labeling (direct labels OR frameless legend)**:
    - Write numeric values or series names directly beside bars/dots/line endpoints (`ax.annotate(..., textcoords="offset points")`), and **remove the legend box** once direct labels carry the series identity. Never display both a legend box AND full series-name callouts simultaneously.
 5. **Monochrome / low-saturation hierarchy**:
-   - Pair muted hues (`#111111`, `#1F4E78`, `#8C3B2B`, `#2D6A4F`, `#6C757D`) with distinct linestyles (`-`, `--`, `-.`, `:`) and markers (`o`, `s`, `^`, `D`), or **solid `#1F4E78`/`#222222` vs hollow `#FFFFFF` with dark edge** for positive/negative or primary/comparator series.
+   - Pair muted hues (`#2A5C8A`, `#B83A2D`, `#2E8B77`, `#4B5563`, `#D97706`) with distinct linestyles (`-`, `--`, `-.`, `:`) and markers (`o`, `s`, `^`, `D`), or **solid `#2A5C8A`/`#B83A2D` vs soft `#E6ECF2` with thin `#94A3B8` edge** (or hollow `#FFFFFF` with dark edge) for primary/comparator series.
 6. **Prevent reference-line & timeline collisions**:
    - Draw dashed zero/mean lines at `zorder=2` and text annotations at `zorder=5` with opaque `bbox=dict(facecolor="white", edgecolor="none", pad=0.6)`.
    - On dense timelines, alternate labels above/below the horizontal axis with **3-point bent leader lines** (`[yr, yr, tx]`, `[0, mid_y, ty]`).
@@ -51,7 +51,7 @@ Drawn from `garrettj403/SciencePlots`, Nicolas Rougier's *Scientific Visualizati
 Modeled on *Journal of Accounting Research* architectural diagrams, Japanese scholarly monographs (*Iwanami* / *Kodansha*), and Adobe Illustrator journal plates:
 
 1. **Sharp Architectural Swimlanes & Control Gates (NO Rounded-Card AI Flowcharts)**:
-   - Use sharp rectangular boundaries (`rx="0"` or `rx="1"`), clean horizontal/vertical swimlane dividers, explicit decision/approval gates, and solid vs. dashed authority lines (`stroke="#111111"` vs. `stroke="#1F4E78"` / `#6C757D`).
+   - Use sharp rectangular boundaries (`rx="0"` or `rx="1"`), clean horizontal/vertical swimlane dividers, explicit decision/approval gates, and solid vs. dashed authority lines (`stroke="#1F2328"` / `"#2A5C8A"` vs. `"#B83A2D"` / `"#4B5563"`).
    - **Never** draw rows of identical `rx >= 3` rounded pill-cards with centered two-line titles and subtitles — that is the #1 visual fingerprint of LLM slide generators.
 2. **The 70% Text-Cut Test & High Whitespace**:
    - Delete every phrase that already appears in the manuscript prose or table. Keep ≤ 2–3 short lines per node (≤ 10 CJK chars or 4 English words per line) and target ≥ 45% open white canvas.

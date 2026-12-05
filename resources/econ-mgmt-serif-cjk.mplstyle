@@ -40,8 +40,10 @@ axes.titlesize: 9.5
 axes.titleweight: bold
 axes.titlepad: 6.5
 
-# --- Low-Saturation Colorblind-Safe Muted Cycle + Redundant Linestyle Cycle ---
-axes.prop_cycle: (cycler('color', ['111111', '1F4E78', '8C3B2B', '2D6A4F', '6C757D']) + cycler('linestyle', ['-', '--', '-.', ':', (0, (5, 1.5, 1.2, 1.5))]))
+# --- Refined NPG / Paul Tol Muted Colorblind-Safe Cycle + Redundant Linestyle Cycle ---
+# Steel-cobalt blue (#2A5C8A), warm crimson (#B83A2D), sage-teal (#2E8B77), slate (#4B5563), amber (#D97706).
+# For light secondary fills (e.g., stacked bars), pair #E6ECF2 with thin #94A3B8 (0.6pt) edges, not heavy black borders.
+axes.prop_cycle: (cycler('color', ['2A5C8A', 'B83A2D', '2E8B77', '4B5563', 'D97706']) + cycler('linestyle', ['-', '--', '-.', ':', (0, (5, 1.5, 1.2, 1.5))]))
 
 # --- Inward Ticks ---
 xtick.direction: in

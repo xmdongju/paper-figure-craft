@@ -22,7 +22,7 @@ Synthesized from Claus Wilke's *Fundamentals of Data Visualization*, `K-Dense-AI
 6. **Temporal & Causal Scope Honesty**:
    - Never plot an older survey or concurrent corporate disclosure (e.g., succession date coinciding with a mid-term plan or compliance sanction) to imply single-factor causal attribution. State scope boundaries cleanly in the panel label or caption note.
 7. **Redundant Accessibility Encoding**:
-   - Never rely solely on hue. Pair muted colorblind-safe colors (`#111111`, `#1F4E78`, `#8C3B2B`, `#2D6A4F`, `#6C757D`) with distinct linestyles (`-`, `--`, `-.`, `:`), marker shapes (`o`, `s`, `^`, `D`), or hollow vs. filled faces so every figure prints crisply in grayscale and stays legible under deuteranopia/protanopia.
+   - Never rely solely on hue. Pair refined colorblind-safe colors (`#2A5C8A`, `#B83A2D`, `#2E8B77`, `#4B5563`, `#D97706`) with distinct linestyles (`-`, `--`, `-.`, `:`), marker shapes (`o`, `s`, `^`, `D`), or hollow vs. filled faces so every figure prints crisply in grayscale and stays legible under deuteranopia/protanopia.
 8. **Reproducibility Discipline**:
    - Retain clean, reproducible plotting scripts alongside verified raw/cleaned datasets (e.g., UTF-8 / `utf-8-sig` CSVs and coordinate logs), run Python with `-B` (`--no-bytecode`) and write QA previews strictly to a temporary folder so `__pycache__` and scratch PNGs never pollute manuscript or vault directories.
 

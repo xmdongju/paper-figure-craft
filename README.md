@@ -25,7 +25,7 @@
 
 - **默认样式预设（[`econ-mgmt-serif-cjk.mplstyle`](resources/econ-mgmt-serif-cjk.mplstyle)）**：
   - 纯白 `#FFFFFF` 背景；中文 **`思源宋体`**（`Noto Serif SC` / `Source Han Serif SC`，回退 `SimSun`），英文/数字 **`Times New Roman`**，公式 **`STIX`**（`axes.unicode_minus: False`）；
-  - 常规字重（仅 `(a)`/`(b)` 面板标题微加粗），`8.5–9.5 pt` 印刷字号，内向刻度（`in`），`0.75 pt` `#111111` L 形单侧坐标轴（去顶右框线），按需浅灰虚线网格（`#E2E2E2`, `0.45 pt`, `--`），低饱和色盲安全配色循环（`#111111`, `#1F4E78`, `#8C3B2B`, `#2D6A4F`, `#6C757D`）+ 线型循环；
+  - 常规字重（仅 `(a)`/`(b)` 面板标题微加粗），`8.5–9.5 pt` 印刷字号，内向刻度（`in`），`0.75 pt` `#111111` L 形单侧坐标轴（去顶右框线），按需浅灰虚线网格（`#E2E2E2`, `0.45 pt`, `--`），NPG / Paul Tol 低饱和色盲安全配色循环（`#2A5C8A`, `#B83A2D`, `#2E8B77`, `#4B5563`, `#D97706`）+ 线型循环（浅底辅助填充优先用 `#E6ECF2` 配细 `#94A3B8` 边框，避免灰底配粗黑框）；
   - 统一输出 **`SVG + PDF + 600 DPI PNG`**（`savefig.dpi: 600`、`svg.fonttype: path`、`pdf.fonttype: 42`），并保留可复现脚本与清洗后原始数据，图注与 `资料来源：` 置于图题下方 `8–9 pt`（绝不塞入画布内部）。
 - **Track A（定量数据图）**：回归系数点估与 CI 图、Cleveland 点图、事件研究/时间序列、发散边际效应图、散点/柱状图 → **强制使用 `matplotlib` 导出**（默认 `econ-mgmt-serif-cjk.mplstyle`；纯黑白日文地理/激光打印用 [`academic-mono-cjk.mplstyle`](resources/academic-mono-cjk.mplstyle)；CNS 彩刊用 [`nature-clean.mplstyle`](resources/nature-clean.mplstyle)）。
 - **Track B（概念机理 / 制度流程线稿）**：治理控制闸门、制度泳道、四象限矩阵、空间断面与扩散模式 → **高留白直角线稿 SVG**（`rx="0"`–`"1"`，起手模板见 [`svg-schematic-starter.svg`](resources/svg-schematic-starter.svg)），文字减量 70%+，零圆角卡片群、零图内注释脚栏。
