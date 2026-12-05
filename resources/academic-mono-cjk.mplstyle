@@ -1,0 +1,90 @@
+# Academic Monochrome + CJK Publication Stylesheet
+# Part of paper-figure-craft (https://github.com/xmdongju/paper-figure-craft)
+# Inspired by garrettj403/SciencePlots & Nicolas Rougier's Scientific Visualization.
+# Designed for B&W laser-print theses, Japanese geography journals, and Chinese A4 papers.
+
+# --- Physical Figure Dimensions (set at creation time; override for 2-panel e.g. 8.8, 3.0) ---
+figure.figsize: 5.8, 3.2
+figure.dpi: 150
+figure.facecolor: white
+figure.edgecolor: white
+figure.autolayout: False
+
+# --- Typography (CJK sans-serif fallback chain + crisp ASCII minus) ---
+font.family: sans-serif
+font.sans-serif: Yu Gothic, Meiryo, Hiragino Sans, Noto Sans CJK JP, Noto Sans CJK SC, Microsoft YaHei, SimHei, Arial, DejaVu Sans
+font.size: 8.5
+axes.unicode_minus: False
+text.color: 111111
+
+# --- Axes & Spines (L-shaped journal despine) ---
+axes.facecolor: white
+axes.edgecolor: 111111
+axes.linewidth: 0.75
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: True
+axes.spines.bottom: True
+axes.axisbelow: True
+axes.grid: False
+axes.labelcolor: 111111
+axes.labelsize: 9.0
+axes.labelpad: 4.5
+axes.titlesize: 9.5
+axes.titleweight: bold
+axes.titlepad: 6.5
+
+# --- Redundant Grayscale + Linestyle Cycle (100% B&W print & colorblind safe) ---
+axes.prop_cycle: (cycler('color', ['111111', '444444', '777777', '111111']) + cycler('linestyle', ['-', '--', '-.', ':']))
+
+# --- Ticks ---
+xtick.direction: out
+ytick.direction: out
+xtick.color: 111111
+ytick.color: 111111
+xtick.labelsize: 8.5
+ytick.labelsize: 8.5
+xtick.major.size: 3.5
+xtick.major.width: 0.75
+xtick.major.pad: 3.5
+xtick.minor.size: 2.0
+xtick.minor.width: 0.55
+ytick.major.size: 3.5
+ytick.major.width: 0.75
+ytick.major.pad: 3.5
+ytick.minor.size: 2.0
+ytick.minor.width: 0.55
+
+# --- Lines, Markers & Patches ---
+lines.linewidth: 1.35
+lines.markersize: 4.5
+lines.markeredgewidth: 0.85
+patch.linewidth: 0.75
+patch.edgecolor: 111111
+
+# --- Subtle Optional Grid (off by default; enable per-axis with ax.grid(axis='y')) ---
+grid.color: D9D9D9
+grid.linewidth: 0.5
+grid.linestyle: --
+grid.alpha: 0.8
+
+# --- Legend (frameless; prefer direct labels when possible) ---
+legend.frameon: False
+legend.fontsize: 8.0
+legend.handlelength: 2.2
+legend.handletextpad: 0.5
+legend.borderaxespad: 0.4
+
+# --- Vector & Print Export ---
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.08
+savefig.facecolor: white
+savefig.edgecolor: white
+savefig.transparent: False
+
+# Path outlines guarantee identical CJK glyph rendering across Windows/macOS/Linux/Word.
+# Switch to 'none' ONLY when post-editing labels in Adobe Illustrator with identical fonts.
+svg.fonttype: path
+pdf.fonttype: 42
+ps.fonttype: 42
