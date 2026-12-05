@@ -16,7 +16,6 @@ sys.dont_write_bytecode = True
 import argparse
 import importlib.util
 import json
-import os
 import platform
 import shutil
 from pathlib import Path
@@ -27,12 +26,14 @@ FONT_CANDIDATES: Dict[str, List[str]] = {
         "Yu Gothic",
         "Meiryo",
         "Hiragino Sans",
+        "Noto Sans JP",
         "Noto Sans CJK JP",
         "Source Han Sans JP",
         "IPAexGothic",
         "MS Gothic",
     ],
     "ja_serif": [
+        "Noto Serif JP",
         "Yu Mincho",
         "Hiragino Mincho ProN",
         "Noto Serif CJK JP",
@@ -41,28 +42,43 @@ FONT_CANDIDATES: Dict[str, List[str]] = {
         "MS Mincho",
     ],
     "zh_sans": [
-        "Microsoft YaHei",
-        "SimHei",
-        "PingFang SC",
+        "Noto Sans SC",
         "Noto Sans CJK SC",
         "Source Han Sans SC",
+        "SimHei",
+        "PingFang SC",
+        "Microsoft YaHei",
         "WenQuanYi Zen Hei",
     ],
     "zh_serif": [
+        "Noto Serif SC",
+        "Source Han Serif SC",
         "SimSun",
         "NSimSun",
         "Songti SC",
         "Noto Serif CJK SC",
-        "Source Han Serif SC",
+        "STSong",
     ],
     "latin": [
+        "Times New Roman",
         "Arial",
         "Helvetica",
-        "Times New Roman",
+        "DejaVu Serif",
+        "STIXGeneral",
         "Liberation Sans",
         "DejaVu Sans",
     ],
 }
+
+ECON_MGMT_SERIF_CHAIN: List[str] = [
+    "Times New Roman",
+    "Noto Serif SC",
+    "Source Han Serif SC",
+    "SimSun",
+    "Noto Serif JP",
+    "Yu Mincho",
+    "DejaVu Serif",
+]
 
 
 def configure_stdio() -> None:
@@ -114,6 +130,8 @@ def inspect_matplotlib() -> Dict[str, object]:
         "version": None,
         "installed_fonts": {k: [] for k in FONT_CANDIDATES},
         "recommended_sans_serif": {},
+        "recommended_econ_mgmt_serif": [],
+        "econ_mgmt_serif_ready": False,
     }
     try:
         import matplotlib
@@ -133,6 +151,15 @@ def inspect_matplotlib() -> Dict[str, object]:
             "zh": matched["zh_sans"] + matched["latin"],
             "en": matched["latin"],
         }
+
+        econ_chain = [name for name in ECON_MGMT_SERIF_CHAIN if name in available]
+        info["recommended_econ_mgmt_serif"] = econ_chain
+        has_times = "Times New Roman" in available
+        has_zh_serif = any(
+            name in available
+            for name in ("Noto Serif SC", "Source Han Serif SC", "SimSun", "Noto Serif CJK SC")
+        )
+        info["econ_mgmt_serif_ready"] = has_times and has_zh_serif
     except Exception as exc:
         info["error"] = str(exc)
     return info
@@ -181,6 +208,10 @@ def main() -> int:
             vals = fonts.get(key, [])  # type: ignore[union-attr]
             status = ", ".join(vals) if vals else "(none found)"
             print(f"  {label}: {status}")
+        econ_chain = mpl.get("recommended_econ_mgmt_serif", [])
+        ready = mpl.get("econ_mgmt_serif_ready", False)
+        chain_str = ", ".join(econ_chain) if econ_chain else "(none found)"  # type: ignore[arg-type]
+        print(f"  Econ/Mgmt Serif ({'READY' if ready else 'INCOMPLETE'}): {chain_str}")
     else:
         print(f"Matplotlib: NOT INSTALLED ({mpl.get('error', 'missing')})")
 

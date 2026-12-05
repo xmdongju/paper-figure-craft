@@ -1,28 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Paper Figure Craft — Minimal High-Whitespace Line-Art SVG Starter (Track B)
+  Paper Figure Craft — Architectural Line-Art & Control-Gate SVG Starter (Track B)
   Rules enforced:
     - Zero poster frame bars, zero #FAFAFA bullet summary boxes, zero decorative icons
+    - Zero rounded-card AI flowcharts (keep sharp architectural boxes rx="0"–"1" & swimlanes/gates)
+    - Zero internal "注："/"出典："/"Source:" footers inside the SVG canvas (place below manuscript caption)
     - Content-driven canvas aspect ratio (adjust width/height/viewBox per figure)
-    - Pure monochrome print palette (#111111, #444444, #777777, #FFFFFF)
+    - Restrained scholarly palette (#111111, #1F4E78, #444444, #6C757D, #FFFFFF)
     - 100% opaque #FFFFFF label masks (never translucent) when labels cross lines
-    - For Japanese figures: font-family: 'Yu Gothic', 'Meiryo', 'Hiragino Sans', sans-serif
-    - For Chinese figures:  font-family: 'SimHei', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif
+    - Econ/Mgmt/Social Science serif chain: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif
+    - (For Japanese geography / CNS sans-serif track, switch CSS font-family to 'Arial', 'Yu Gothic', 'Noto Sans JP', sans-serif; never use Microsoft YaHei on scholarly serif figures)
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220">
   <defs>
     <style>
-      .panel-hdr { font-family: Arial, 'Yu Gothic', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: 700; fill: #111111; }
-      .node-ttl  { font-family: Arial, 'Yu Gothic', 'Microsoft YaHei', sans-serif; font-size: 11.5px; font-weight: 700; fill: #111111; }
-      .node-sub  { font-family: Arial, 'Yu Gothic', 'Microsoft YaHei', sans-serif; font-size: 10px; fill: #444444; }
-      .edge-lbl  { font-family: Arial, 'Yu Gothic', 'Microsoft YaHei', sans-serif; font-size: 10px; fill: #333333; }
-      .axis-lbl  { font-family: Arial, 'Yu Gothic', 'Microsoft YaHei', sans-serif; font-size: 9.5px; fill: #555555; }
+      .panel-hdr { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 12px; font-weight: 700; fill: #111111; }
+      .node-ttl  { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 11px; font-weight: 400; fill: #111111; }
+      .node-sub  { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 9.5px; font-weight: 400; fill: #444444; }
+      .edge-lbl  { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 9.5px; font-weight: 400; fill: #222222; }
+      .axis-lbl  { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 9px; font-weight: 400; fill: #555555; }
     </style>
     <marker id="arr-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 1 1.8 L 9 5 L 1 8.2 z" fill="#111111"/>
     </marker>
     <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.8 L 9 5 L 1 8.2 z" fill="#666666"/>
+      <path d="M 1 1.8 L 9 5 L 1 8.2 z" fill="#6C757D"/>
     </marker>
   </defs>
 
@@ -30,31 +32,31 @@
   <rect x="0" y="0" width="720" height="220" fill="#FFFFFF"/>
 
   <!-- Concise panel header (never duplicate manuscript "Figure N" caption here) -->
-  <text x="24" y="26" class="panel-hdr">(a) Institutional Boundary vs. Functional Spatial Flow</text>
+  <text x="24" y="26" class="panel-hdr">(a) Institutional Control Gate vs. Operational Execution</text>
 
-  <!-- Left zone: Core Node -->
-  <rect x="36" y="72" width="164" height="72" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
-  <text x="118" y="102" text-anchor="middle" class="node-ttl">Core Jurisdiction</text>
-  <text x="118" y="121" text-anchor="middle" class="node-sub">High service density</text>
+  <!-- Left zone: Architectural node (sharp corner rx="0") -->
+  <rect x="36" y="72" width="168" height="72" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="120" y="102" text-anchor="middle" class="node-ttl">Operating Division</text>
+  <text x="120" y="121" text-anchor="middle" class="node-sub">Proposal &amp; measurement</text>
 
-  <!-- Dashed institutional boundary (kept strictly clear of labels) -->
-  <line x1="358" y1="44" x2="358" y2="196" stroke="#555555" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <!-- Dashed governance/control boundary (kept strictly clear of labels) -->
+  <line x1="360" y1="44" x2="360" y2="196" stroke="#1F4E78" stroke-width="1.05" stroke-dasharray="5,4"/>
   <!-- 100% opaque white mask behind boundary label -->
-  <rect x="304" y="176" width="108" height="18" fill="#FFFFFF"/>
-  <text x="358" y="189" text-anchor="middle" class="axis-lbl">Administrative border</text>
+  <rect x="298" y="176" width="124" height="18" fill="#FFFFFF"/>
+  <text x="360" y="189" text-anchor="middle" class="axis-lbl">Control-gate boundary</text>
 
-  <!-- Center-right node: Adjacent Periphery -->
-  <rect x="520" y="72" width="164" height="72" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1.0" stroke-dasharray="4,3"/>
-  <text x="602" y="102" text-anchor="middle" class="node-ttl">Adjacent Periphery</text>
-  <text x="602" y="121" text-anchor="middle" class="node-sub">Lower fiscal capacity</text>
+  <!-- Right node: Independent Gatekeeper (sharp corner rx="0", dashed muted border) -->
+  <rect x="516" y="72" width="168" height="72" rx="0" fill="#FFFFFF" stroke="#1F4E78" stroke-width="1.0" stroke-dasharray="4,3"/>
+  <text x="600" y="102" text-anchor="middle" class="node-ttl">Certification Unit</text>
+  <text x="600" y="121" text-anchor="middle" class="node-sub">Direct test &amp; sign-off</text>
 
   <!-- Forward flow arrow (solid) -->
-  <line x1="208" y1="94" x2="510" y2="94" stroke="#111111" stroke-width="1.25" marker-end="url(#arr-solid)"/>
-  <rect x="292" y="72" width="132" height="16" fill="#FFFFFF"/>
-  <text x="358" y="84" text-anchor="middle" class="edge-lbl">Cost spillover / relocation</text>
+  <line x1="212" y1="94" x2="506" y2="94" stroke="#111111" stroke-width="1.2" marker-end="url(#arr-solid)"/>
+  <rect x="290" y="72" width="140" height="16" fill="#FFFFFF"/>
+  <text x="360" y="84" text-anchor="middle" class="edge-lbl">Formal submission</text>
 
-  <!-- Reverse flow arrow (muted dashed) -->
-  <line x1="510" y1="126" x2="208" y2="126" stroke="#666666" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/>
-  <rect x="294" y="132" width="128" height="16" fill="#FFFFFF"/>
-  <text x="358" y="144" text-anchor="middle" class="edge-lbl">Daily cross-border commute</text>
+  <!-- Reverse feedback arrow (muted dashed) -->
+  <line x1="506" y1="126" x2="212" y2="126" stroke="#6C757D" stroke-width="1.05" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/>
+  <rect x="292" y="132" width="136" height="16" fill="#FFFFFF"/>
+  <text x="360" y="144" text-anchor="middle" class="edge-lbl">Audit trace / rejection</text>
 </svg>

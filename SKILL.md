@@ -1,112 +1,128 @@
 ---
 name: paper-figure-craft
 description: >-
-  Creates, refines, and audits publication-grade, de-AIed academic figures (monochrome
-  or restrained color vector SVG/PDF) for Chinese, Japanese, and English scholarly papers,
-  theses, and course reports. Use when the user asks to design, redraw, polish, de-AI,
-  or inspect paper figures, textbook diagrams, Matplotlib statistical plots, or clean SVG
-  schematics. Enforces dual-track routing (Matplotlib for quantitative data vs. minimal
-  line-art SVG for conceptual/textbook diagrams), anti-infographic rules, honest data
-  encoding, CJK academic orthography, and mandatory 3x pixel visual QA.
+  Creates, refines, and audits publication-grade, de-AIed academic figures (vector SVG/PDF
+  + 600 DPI PNG) for Chinese, Japanese, and English scholarly papers, theses, and course
+  decks. Defaults to the Economics / Accounting / Management / Social Science serif standard
+  (Times New Roman + Noto Serif SC / Source Han Serif SC / SimSun on pure #FFFFFF) alongside
+  monochrome and Nature/Science tracks. Enforces dual-track routing (Matplotlib for
+  quantitative data vs. sharp architectural line-art SVG for conceptual diagrams), anti-AI
+  rules, honest data encoding, CJK academic orthography, and mandatory pixel visual QA.
 ---
 
 # Paper Figure Craft
 
-Design academic figures that look authored by a human researcher in Matplotlib/R and Illustrator — never like an LLM dashboard, slide deck, or infographic poster.
+Design academic figures that look authored by a human researcher in Matplotlib/R and Illustrator — never like an LLM dashboard, slide deck, or rounded-card infographic poster.
 
-This skill synthesizes real thesis-publishing failure modes with battle-tested standards from `SciencePlots`, Nicolas Rougier's *Scientific Visualization: Python + Matplotlib*, Claus Wilke's *Fundamentals of Data Visualization*, `K-Dense-AI/claude-scientific-skills`, and `TingxiYu/academic-figure-skill`.
+This skill synthesizes real thesis- and journal-publishing failure modes with standards from `K-Dense-AI/scientific-agent-skills`, `SciencePlots` (`garrettj403/SciencePlots`), Nicolas Rougier's *Scientific Visualization: Python + Matplotlib* (`rougier/scientific-visualization-book`), Claus Wilke's *Fundamentals of Data Visualization*, `jiutongzhao/scientific-plotting-conventions`, `jing1312/nature-figure-skill`, `Atilaac/journalfig`, `MICS-Lab/figure_tips`, `TingxiYu/academic-figure-skill`, and the *Nature* Research Figure Guide.
+
+---
+
+## Economics / Accounting / Management / Social Science Default Standard
+
+Unless the target venue specifically mandates sans-serif (*Nature/Science* or Japanese geography journals), default all quantitative figures to **[resources/econ-mgmt-serif-cjk.mplstyle](./resources/econ-mgmt-serif-cjk.mplstyle)**:
+
+- **Typography**: Chinese in **`思源宋体`** (`Noto Serif SC` / `Source Han Serif SC`, fallback `SimSun`), English & numerals in **`Times New Roman`**, math in **`STIX`** (`mathtext.fontset: stix`, `axes.unicode_minus: False`). Keep regular weight across axes, ticks, legends, and annotations — reserve subtle bold strictly for `(a)`/`(b)` panel headers (`8.5–9.5 pt` print scale).
+  - *Matplotlib critical rule*: Always set the ordered font chain directly on `font.family` (not `font.family: serif` alone) so Latin/numbers render in `Times New Roman` and CJK glyphs fall back cleanly to `Noto Serif SC` / `SimSun` without tofu boxes.
+- **Canvas, Axes & Palette**: Pure white **`#FFFFFF`** background; inward ticks (`xtick.direction: in`, `ytick.direction: in`); `0.75 pt` `#111111` L-shaped spines (`top=False, right=False`); optional subtle gray dashed gridlines (`#E2E2E2`, `0.45 pt`, `--`, `axisbelow=True`) enabled only along the reading axis; low-saturation colorblind-safe muted cycle (`#111111`, `#1F4E78`, `#8C3B2B`, `#2D6A4F`, `#6C757D`) paired with redundant linestyles (`-`, `--`, `-.`, `:`, dash-dot-dot).
+- **Chart Selection**: Prefer **regression coefficient dot-and-CI plots** (point + 90%/95% CI whisker + zero line) for empirical estimates and **Cleveland dot plots / slim lollipops** for 2–9 category comparisons — avoid giant chunky vertical bars when dot plots convey values with higher data-ink efficiency.
+- **Export Triad & Reproducibility**: Export **`SVG + PDF + 600 DPI PNG`** (`savefig.dpi: 600`, `svg.fonttype: path`, `pdf.fonttype: 42`, `ps.fonttype: 42`). Retain clean, reproducible plotting scripts alongside verified raw/cleaned datasets (running `python -B`, keeping scratch previews in temp folders with zero `__pycache__` clutter).
+- **Source Note Outside Canvas**: Place concise `资料来源：` / `出典：` / `Source:` and scope/denominator notes strictly **below the manuscript caption** (`8–9 pt` / `小五号`) or in the slide footer — never inside the drawing canvas.
 
 ---
 
 ## Core Non-Negotiable Rules (The Anti-AI Iron Laws)
 
 1. **Dual-Track Engine Routing — NEVER hand-code data charts in raw SVG**:
-   - **Track A (Quantitative Data)** — bar charts, line/time-series plots, diverging marginal-effect bars, scatter/box/violin plots, timelines with real dates → **ALWAYS use `matplotlib` (or R/ggplot2)** exported as vector SVG/PDF. Never fake axes or tick spacing by hand in raw SVG.
-   - **Track B (Conceptual / Mechanism / Textbook Redraw)** — 2×2 matrices, cross-section profiles, institutional interaction schematics, spatial diffusion / dialect-wave models → **Pure high-whitespace vector line-art SVG** (Illustrator/Kodansha/Iwanami style).
-2. **Ban All "AI Infographic" Artifacts** (see [references/anti-ai-aesthetics.md](./references/anti-ai-aesthetics.md)):
-   - **NO** gray/pastel bullet-point summary boxes (`#FAFAFA` cards with `・` lists) stuffed underneath or beside plots.
-   - **NO** repetitive identical-width "poster frames" (top/bottom full-width black bars + two-column `(a) | (b)` cards on every figure). Vary aspect ratio and height naturally to fit each figure's content.
-   - **NO** decorative symbols (`▼`, `●`, `※`, `◀▶`, emoji badges), no two-line subtitles under panel titles, no "Conclusion:" / "Key Takeaway:" callout boxes inside the figure, and no figure titles duplicated inside the graphic (the caption belongs in the manuscript!).
-   - **NO** scattered `[n]` citation tags plastered on every label inside a drawing. Put one concise source note (`出典：` / `资料来源：` / `Source:`) below the figure caption in the manuscript (`小五号 / 8–9 pt`).
+   - **Track A (Quantitative Data)** — regression dot-and-CI plots, Cleveland dot plots, line/event-study series, diverging marginal-effect plots, scatter/box/bar charts, timelines with real dates → **ALWAYS use `matplotlib` (or R/ggplot2)** exported as vector SVG + PDF + 600 DPI PNG. Never fake axes or tick spacing in raw SVG.
+   - **Track B (Conceptual / Mechanism / Institutional Line Art)** — governance control-gate architectures, 2×2 matrices, cross-section profiles, institutional swimlanes, spatial diffusion models → **Pure high-whitespace vector line-art SVG** with sharp corners (`rx="0"`–`"1"`), never rounded multi-card AI flowcharts.
+2. **Ban All "AI Infographic" & "Slide-Deck" Artifacts** (see [references/anti-ai-aesthetics.md](./references/anti-ai-aesthetics.md)):
+   - **NO `Microsoft YaHei` / slide-deck bold sans-serif** on scholarly serif paper figures (`econ-mgmt-serif` route).
+   - **NO rounded-corner symmetrical multi-card AI flowcharts** (`rx >= 3` neat 2-line boxes in rows) in Track B conceptual/process schematics — use sharp architectural swimlanes and control-gate line art instead.
+   - **NO internal `注：` / `出典：` / `Note:` / `Source:` footers** embedded inside the figure canvas when the caption or slide footer already carries provenance notes.
+   - **NO redundant double-labeling**: never display **both** a legend box **and** full series-name text callouts for the same series — pick one (prefer direct labels without a legend).
+   - **NO** gray/pastel bullet-point summary boxes (`#FAFAFA` cards with `・` lists), repetitive identical poster frames across figures, decorative glyphs (`▼`, `●`, `※`, `◀▶`, emoji), two-line panel subtitles, duplicated figure titles (`图1` / `図1`), or scattered `[n]` tags inside the drawing.
 3. **One Figure, One Message — High Whitespace**:
    - Cut text inside conceptual diagrams to short noun phrases (≤ 6–10 CJK chars or 2–4 English words per node). If a sentence belongs in the prose or table, delete it from the figure.
-   - Never duplicate a table's full numbers inside an adjacent figure; let the figure show spatial/structural shape and the table carry exact cross-section metrics.
+   - Never duplicate a table's full numbers inside an adjacent figure; let the figure show spatial/structural contrast and the table carry exact cross-section metrics.
 4. **Honest Encoding First** (see [references/honest-encoding-and-cjk.md](./references/honest-encoding-and-cjk.md)):
-   - Bar/area charts MUST start at zero (proportional ink principle).
-   - Time-series X-axes MUST be strictly linear (never space unequal year gaps equally, e.g., 2010–2015–2018–2020–2023).
-   - Never mix incompatible denominators on one axis without a clear visual break and explicit label.
-   - Distinguish series redundantly for grayscale/B&W print & colorblind readers (shade/color + linestyle + marker/edge).
+   - Bar/area charts MUST start strictly at zero (proportional ink principle).
+   - Time-series X-axes MUST be strictly linear; **time windows and comparison baselines** MUST be unified across comparator groups.
+   - State explicit units, denominators, sample sizes (`n`), and uncertainty (90%/95% CI, SE, weighting, winsorization); never mix incompatible denominators on one axis.
+   - Distinguish series redundantly for grayscale/B&W print & colorblind readers (muted hue/luminance + linestyle + marker/hollow vs. filled face).
    - Never silently connect missing observations, fabricate precision (`.0` on integer sources), or invert numerator/denominator.
 5. **Print Dimensions at Creation Time**:
    - Set exact physical `figsize` in inches/mm BEFORE plotting — never create an arbitrary screen-sized chart and shrink it later (see [references/journal-dimensions.md](./references/journal-dimensions.md)).
-   - Default to **pure monochrome grayscale** (`#111111`, `#444444`, `#777777`, `#BBBBBB`, `#FFFFFF` with crisp edges) for courses/theses printed on B&W laser printers; use restrained colorblind-safe Okabe-Ito palettes only when color print/digital delivery is confirmed.
+   - Choose the preset matching the venue: `econ-mgmt-serif-cjk.mplstyle` (default scholarly serif + 600 DPI), `academic-mono-cjk.mplstyle` (strict B&W sans-serif laser print / Japanese geography), or `nature-clean.mplstyle` (CNS / STEM color journals).
 6. **Academic Orthography & Caption Norms**:
-   - Never use student-memo wording (`教科書`, `教材`, `再描画`, `本レポート`, `作业`) inside figure titles or labels; cite author + work cleanly in the source note (`〜に基づき作図` / `〜に基づき筆者作成`).
-   - Audit every character for target-language purity (e.g., zero Simplified Chinese leaking into Japanese shinjitai such as `效→効`, `成效→成果`, zero false-friend calques).
+   - Never use student-memo wording (`教科書`, `教材`, `再描画`, `本レポート`, `作业`) inside figure titles or labels; cite author + work cleanly in the source note below the caption.
+   - Audit every character for target-language purity (zero Simplified Chinese leaking into Japanese shinjitai such as `效→効`, `成效→成果`, zero false-friend calques).
    - Follow **Table Above / Figure Below (`表上・図下`)**, keep figure + caption + source note bound together (`keep_with_next`), and enforce **strict citation monotonicity** across prose + figures combined.
-7. **Mandatory 3x Pixel Visual QA — Never Deliver Uninspected Figures**:
-   - Every generated or edited SVG MUST be rendered to high-DPI PNG (`3x` scale, converting `matplotlib` `pt` units via `× 96/72`) and **visually inspected pixel-by-pixel** for label clipping, line bleed-through, axis/curve collisions, and margin balance before delivery.
+7. **Mandatory High-DPI Pixel Visual QA — Never Deliver Uninspected Figures**:
+   - Every generated Track A figure (`600 DPI` PNG) and every Track B SVG (`3x` PNG via `scripts/render_and_audit_svg.py --scale 3`) MUST be **visually inspected pixel-by-pixel** for tofu glyphs, label clipping, line bleed-through, axis/curve collisions, and margin balance before delivery.
 
 ---
 
 ## 6-Step Closed-Loop Workflow
 
 ```text
-1. Triage Intent & Data  →  2. Route Track A / B  →  3. Apply Preset & Dimensions
+1. Triage Claim & Venue  →  2. Route Track A / B  →  3. Apply Preset & Dimensions
           ↑                                                      ↓
-6. Deliver + Source Note  ←  5. Render 3x PNG & Visual QA  ←  4. Static Preflight Audit
+6. Deliver Triad + Note  ←  5. Render & Pixel QA   ←  4. Static Preflight Audit
 ```
 
-### Step 1: Clarify the Claim and Audience
+### Step 1: Clarify the Claim, Venue, and Fonts
 Before writing code, identify:
-- **Core claim**: What single comparison, mechanism, or structural pattern should a reviewer grasp in 3 seconds?
-- **Medium & width**: A4 thesis/report (`150–160 mm`), *Nature/Science* single (`89 mm`) or double (`183 mm`) column, IEEE (`3.5"` / `7.16"`), B&W laser print vs. color digital.
-- **Language & script**: Japanese (`ja`), Simplified Chinese (`zh`), or English (`en`) — check locally installed fonts first via [scripts/check_matplotlib_env.py](./scripts/check_matplotlib_env.py).
+- **Core claim**: What single comparison, regression effect, or institutional mechanism should a reviewer grasp in 3 seconds?
+- **Medium & width**: Economics/Management A4 thesis or journal (`145–162 mm`), 16:9 presentation panel (`9.6–11.5"`), *Nature/Science* (`89 mm` / `183 mm`), IEEE (`3.5"` / `7.16"`).
+- **Language & fonts**: Simplified Chinese (`zh`), Japanese (`ja`), or English (`en`) — verify locally installed fonts (`Times New Roman`, `Noto Serif SC` / `Source Han Serif SC` / `SimSun`, `Yu Mincho`, etc.) first via [scripts/check_matplotlib_env.py](./scripts/check_matplotlib_env.py).
 
 ### Step 2: Route to Track A or Track B
-- **Track A (Quantitative Data)** → Copy and adapt [resources/academic-mono-cjk.mplstyle](./resources/academic-mono-cjk.mplstyle) (for B&W/CJK academic print) or [resources/nature-clean.mplstyle](./resources/nature-clean.mplstyle) (for color journals).
+- **Track A (Quantitative Data)** → Default to [resources/econ-mgmt-serif-cjk.mplstyle](./resources/econ-mgmt-serif-cjk.mplstyle) (or [resources/academic-mono-cjk.mplstyle](./resources/academic-mono-cjk.mplstyle) for B&W sans-serif print; [resources/nature-clean.mplstyle](./resources/nature-clean.mplstyle) for CNS color journals).
   - Always strip top & right spines (`spines["top"].set_visible(False)`, `spines["right"].set_visible(False)`).
-  - Put data labels directly on bars/points rather than cramped legends; wrap labels crossing dashed reference lines in white `bbox=dict(facecolor="white", edgecolor="none", pad=0.6)` with `zorder=5`.
-  - For cross-platform CJK glyph fidelity in SVG, set `svg.fonttype = "path"` (or `"none"` ONLY when the user explicitly requests Illustrator post-editing and has matching fonts installed).
-- **Track B (Conceptual / Textbook Redraw)** → Start from [resources/svg-schematic-starter.svg](./resources/svg-schematic-starter.svg).
-  - Keep `<rect>` nodes sparse (1–3 short lines max), zero outer frame borders, zero background bullet cards, explicit white `<rect>` masks behind any label crossing an axis/line, and accurate cartographic/boundary logic (e.g., stepped dashed boundaries when administrative borders do not align with natural/cultural zones).
+  - Use Cleveland dot plots or regression dot-and-CI plots rather than bulky vertical bars for 2–9 category comparisons or empirical estimates.
+  - Label series directly on endpoints/dots and remove the legend box (never double-label both legend + full series callouts). Wrap labels crossing dashed reference lines in opaque white `bbox=dict(facecolor="white", edgecolor="none", pad=0.6)` with `zorder=5`.
+  - Keep `svg.fonttype = "path"` (or `"none"` ONLY for Illustrator post-editing with identical fonts installed) and `pdf.fonttype = 42`.
+- **Track B (Conceptual / Institutional Line Art)** → Start from [resources/svg-schematic-starter.svg](./resources/svg-schematic-starter.svg).
+  - Use sharp architectural nodes (`rx="0"`–`"1"`), swimlanes, and control gates — zero rounded-card AI flowcharts (`rx >= 3`), zero outer frame borders, zero background bullet cards, zero internal `注：`/`Source:` footers, and opaque `#FFFFFF` `<rect>` masks behind line-crossing labels.
 
-### Step 3: Verify Data & Proportions Before Rendering
+### Step 3: Verify Data, Baselines & Reproducibility Before Rendering
 Check against the primary source BEFORE drawing:
-- Verify every number, unit, denominator, time window, and sample size (`n`).
-- Verify bar lengths, scatter positions, and linear axis tick spacing numerically.
+- Verify every number, unit, denominator, unified time window, comparison baseline, sample size (`n`), and uncertainty interval.
+- Verify bar lengths, dot/CI intervals, and linear axis tick spacing numerically.
+- Keep reproducible Python script + clean raw dataset cleanly structured (always run `python -B` and store scratch QA files outside deliverable/vault directories).
 - Ensure no figure introduces a citation `[k]` before the surrounding manuscript prose introduces `[k]`.
 
 ### Step 4: Run Automated Preflight Audit + 3x Rendering
 Run [scripts/render_and_audit_svg.py](./scripts/render_and_audit_svg.py) on every target SVG:
 
 ```bash
-python -B scripts/render_and_audit_svg.py path/to/figures/ --lang ja --out-dir /tmp/fig_qa --scale 3
+python -B scripts/render_and_audit_svg.py path/to/figures/ --lang zh --out-dir /tmp/fig_qa --scale 3
 ```
 
 The script automatically:
 - Parses `viewBox` and `matplotlib` `pt` dimensions (`pt × 96/72` → CSS px) cleanly.
-- Flags AI-infographic smells (gray `#FAFAFA` summary boxes, bullet lists `・`, decorative symbols `▼/●/※`, student-memo words `教科書/教材/再描画`, excessive text density, non-target CJK leaks, raw internal memo strings).
+- Flags AI-infographic & slide-deck smells (gray `#FAFAFA` summary boxes, bullet lists `・`, decorative symbols `▼/●/※`, student-memo words `教科書/教材/再描画`, internal `注：`/`出典：`/`Source:` canvas footers, excessive `rx >= 3` rounded-box flowchart density, `Microsoft YaHei` slide-deck font leaks on `--lang zh`, non-target CJK leaks, excessive text density).
 - Renders 3x lossless PNG previews via headless Edge/Chromium or CairoSVG/Inkscape.
 
 ### Step 5: Mandatory Visual Pixel Inspection
-Open EVERY rendered 3x PNG and check against [references/qa-checklist.md](./references/qa-checklist.md):
-- Any text touching or crossing a border, curve, axis, or arrowhead? → Fix coordinates, widen padding, or add opaque white mask (`fill="#FFFFFF"` with `opacity="1.0"`, never translucent `0.9` over dashed lines!).
-- Any cluster of labels colliding (e.g., close dates on a timeline)? → Use staggered heights + clean bent leader lines.
-- Still feels slightly "dashboard-like" or cramped? → Cut 30% of remaining words and move explanation into prose/caption.
-- Re-render and re-inspect after EVERY fix. Never skip re-verification.
+Open EVERY rendered `600 DPI` / `3x` PNG and check against [references/qa-checklist.md](./references/qa-checklist.md):
+- Any tofu glyphs (`□`), font mismatches, or missing minus signs? → Verify `font.family` list and `axes.unicode_minus: False`.
+- Any text touching or crossing a border, curve, dot/whisker, axis, or arrowhead? → Fix coordinates, widen padding, or add opaque `#FFFFFF` mask (`opacity="1.0"`).
+- Any legend + callout duplication or clustered labels colliding? → Remove redundant legend or use staggered heights + bent leader lines.
+- Re-render and re-inspect synchronously after EVERY fix. Never skip re-verification.
 
-### Step 6: Deliver with Manuscript Integration
-- Save clean vector `.svg` (and `.pdf` if submitting to LaTeX/journals).
+### Step 6: Deliver Triad (`SVG + PDF + 600 DPI PNG`) + Manuscript Note
+- Save master vector **`.svg`**, publication vector **`.pdf`**, and default **`600 DPI` `.png`** cleanly alongside reproducible script & source data.
 - Place caption **below** the figure (`**図N　...**` / `**图N ...**` / `**Figure N.**`) and **above** any table (`表上・図下`).
-- Place concise source & methodological scope note directly under the caption in `8–9 pt` (`小五号`).
-- When embedding into Word `.docx`, convert SVG at `3x` DPI (`~400+ DPI` at print width) and bind image + caption + source note with `keep_with_next=True`.
+- Place concise provenance, denominator & scope note (`资料来源：` / `出典：` / `Source:`) directly **under the caption** in `8–9 pt` (`小五号`) — never inside the figure canvas.
+- When embedding into Word `.docx` / `.pptx`, embed the crisp `600 DPI` PNG (or `3x` SVG render) and bind image + caption + source note with `keep_with_next=True`.
 
 ---
 
 ## Reference Library (Load On Demand)
 
-- [references/anti-ai-aesthetics.md](./references/anti-ai-aesthetics.md) — Concrete Before/After patterns for eliminating LLM infographic smell in both quantitative plots and conceptual diagrams.
-- [references/honest-encoding-and-cjk.md](./references/honest-encoding-and-cjk.md) — Data-integrity guardrails (Wilke / K-Dense), CJK font pairing (`Yu Mincho` / `SimSun` / `Times New Roman`), Japanese shinjitai vs. Simplified Chinese hygiene, and calque avoidance.
-- [references/journal-dimensions.md](./references/journal-dimensions.md) — Exact print column widths, DPI, typography scales, and three-line table specs (*Nature*, *Science*, *IEEE*, Chinese/XMU A4 thesis, Japanese geography journals).
-- [references/qa-checklist.md](./references/qa-checklist.md) — 4-pass pre-submission QA checklist (Data Integrity, Anti-AI Aesthetics, Orthography & Citation Alignment, 3x Pixel Verification).
+- [references/anti-ai-aesthetics.md](./references/anti-ai-aesthetics.md) — Concrete Before/After patterns for eliminating LLM infographic, rounded-card flowchart, slide-deck font, internal footer, and double-labeling smells.
+- [references/honest-encoding-and-cjk.md](./references/honest-encoding-and-cjk.md) — Data-integrity & reproducibility guardrails, `Times New Roman` + `思源宋体` (`Noto Serif SC`) Matplotlib fallback, Japanese shinjitai vs. Simplified Chinese hygiene, and calque avoidance.
+- [references/journal-dimensions.md](./references/journal-dimensions.md) — Exact print column widths, `SVG + PDF + 600 DPI PNG` export rules, typography scales, and three-line table specs (*JFE/JCF*, Chinese Econ/Mgmt A4 theses, *Nature*, *Science*, *IEEE*, Japanese geography journals).
+- [references/qa-checklist.md](./references/qa-checklist.md) — 4-pass pre-submission QA checklist (Data & Reproducibility, Anti-AI & Serif Readiness, Orthography & Sync, High-DPI Pixel Verification).

@@ -1,0 +1,96 @@
+# Economics / Accounting / Management / Social Science Serif + CJK Stylesheet
+# Part of paper-figure-craft (https://github.com/xmdongju/paper-figure-craft)
+# Aligned with SciencePlots, Nicolas Rougier's Scientific Visualization, and JFE/JCF/China Econ & Mgmt conventions.
+# Designed for pure #FFFFFF print & publication: Times New Roman (Latin/numerals) + Noto Serif SC / Source Han Serif SC / SimSun (CJK).
+
+# --- Physical Figure Dimensions (set at creation time; override e.g. 5.8, 3.2 single or 8.8, 3.2 2-panel) ---
+figure.figsize: 5.8, 3.2
+figure.dpi: 150
+figure.facecolor: white
+figure.edgecolor: white
+figure.autolayout: False
+
+# --- Typography (Times New Roman + Noto Serif SC/JP + STIX math; regular body weight) ---
+# NOTE: In Matplotlib, setting `font.family: serif` alone stops at the first matching Latin font
+# (Times New Roman) and renders missing CJK glyphs as tofu boxes. Listing the ordered chain directly
+# in `font.family` enables per-glyph fallback so ASCII/numbers use Times New Roman and CJK uses Noto Serif SC.
+font.family: Times New Roman, Noto Serif SC, Source Han Serif SC, SimSun, Noto Serif JP, Yu Mincho, DejaVu Serif
+font.serif: Times New Roman, Noto Serif SC, Source Han Serif SC, SimSun, Noto Serif JP, Yu Mincho, DejaVu Serif
+font.weight: normal
+font.size: 9.0
+mathtext.fontset: stix
+axes.unicode_minus: False
+text.color: 111111
+
+# --- Axes & Spines (L-shaped journal despine, 0.75 pt #111111) ---
+axes.facecolor: white
+axes.edgecolor: 111111
+axes.linewidth: 0.75
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: True
+axes.spines.bottom: True
+axes.axisbelow: True
+axes.grid: False
+axes.labelcolor: 111111
+axes.labelsize: 9.0
+axes.labelweight: normal
+axes.labelpad: 4.5
+axes.titlesize: 9.5
+axes.titleweight: bold
+axes.titlepad: 6.5
+
+# --- Low-Saturation Colorblind-Safe Muted Cycle + Redundant Linestyle Cycle ---
+axes.prop_cycle: (cycler('color', ['111111', '1F4E78', '8C3B2B', '2D6A4F', '6C757D']) + cycler('linestyle', ['-', '--', '-.', ':', (0, (5, 1.5, 1.2, 1.5))]))
+
+# --- Inward Ticks ---
+xtick.direction: in
+ytick.direction: in
+xtick.color: 111111
+ytick.color: 111111
+xtick.labelsize: 8.5
+ytick.labelsize: 8.5
+xtick.major.size: 3.5
+xtick.major.width: 0.75
+xtick.major.pad: 3.5
+xtick.minor.size: 2.0
+xtick.minor.width: 0.55
+ytick.major.size: 3.5
+ytick.major.width: 0.75
+ytick.major.pad: 3.5
+ytick.minor.size: 2.0
+ytick.minor.width: 0.55
+
+# --- Lines, Markers & Patches ---
+lines.linewidth: 1.35
+lines.markersize: 4.5
+lines.markeredgewidth: 0.85
+patch.linewidth: 0.75
+patch.edgecolor: 111111
+
+# --- Optional Subtle Gray Grid (off by default; enable per-axis with ax.grid(axis='y') or ax.grid(axis='x')) ---
+grid.color: E2E2E2
+grid.linewidth: 0.45
+grid.linestyle: --
+grid.alpha: 0.85
+
+# --- Legend (frameless; prefer direct labels and avoid double-labeling legend + callouts) ---
+legend.frameon: False
+legend.fontsize: 8.5
+legend.handlelength: 2.2
+legend.handletextpad: 0.5
+legend.borderaxespad: 0.4
+
+# --- Vector & 600 DPI Print Export ---
+savefig.dpi: 600
+savefig.bbox: tight
+savefig.pad_inches: 0.08
+savefig.facecolor: white
+savefig.edgecolor: white
+savefig.transparent: False
+
+# Path outlines guarantee identical Times New Roman + CJK glyph fidelity across Word/WPS/browsers.
+# Switch to 'none' ONLY when post-editing labels in Adobe Illustrator with matching fonts installed.
+svg.fonttype: path
+pdf.fonttype: 42
+ps.fonttype: 42

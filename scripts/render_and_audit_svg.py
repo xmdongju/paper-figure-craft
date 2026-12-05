@@ -67,6 +67,11 @@ AI_BANNER_PHRASES: List[str] = [
 
 DECORATIVE_GLYPHS = re.compile(r"[▼▲◆★☆◀▶▸▪●■□🔹🔸📌💡✅❌]")
 FOOTNOTE_GLYPH_RE = re.compile(r"※")
+INTERNAL_FOOTER_RE = re.compile(
+    r"^\s*(?:※\s*)?(?:注|註|资料来源|資料來源|数据来源|數據來源|来源|來源|出典|出所|口径|口徑|说明|說明|Note|Notes|Source|Sources|Data\s+source)\s*[：:]",
+    re.IGNORECASE,
+)
+SLIDE_DECK_FONT_RE = re.compile(r"microsoft\s*yahei|微软雅黑", re.IGNORECASE)
 
 EMBEDDED_CAPTION_RE = re.compile(
     r"^(?:図\s*\d+|图\s*\d+|Figure\s*\d+|Fig\.\s*\d+)\s*[　\s：:\.]", re.IGNORECASE
@@ -331,7 +336,7 @@ def parse_style_map(elem: ET.Element) -> Dict[str, str]:
         if ":" in part:
             k, v = part.split(":", 1)
             style_map[k.strip().lower()] = v.strip().lower()
-    for attr in ("fill", "fill-opacity", "opacity", "stroke", "stroke-dasharray"):
+    for attr in ("fill", "fill-opacity", "opacity", "stroke", "stroke-dasharray", "rx", "ry", "font-family"):
         if attr in elem.attrib:
             style_map[attr] = elem.attrib[attr].strip().lower()
     return style_map
@@ -421,14 +426,23 @@ def audit_svg_file(path: Path, lang: str) -> FileAudit:
             )
         )
 
-    # Extract visible text blocks from <text> elements
+    # Extract visible text blocks from <text> elements and check schematic geometry/fonts
     text_lines: List[str] = []
+    rounded_boxes: List[float] = []
+    heavily_rounded_boxes: List[float] = []
+    has_slide_deck_font = False
     for elem in root.iter():
         tag = local_tag(elem.tag)
         if tag == "text":
             joined = "".join(elem.itertext()).strip()
             if joined:
                 text_lines.append(joined)
+        if tag == "style" and elem.text and SLIDE_DECK_FONT_RE.search(elem.text):
+            has_slide_deck_font = True
+        if "font-family" in elem.attrib and SLIDE_DECK_FONT_RE.search(elem.attrib["font-family"]):
+            has_slide_deck_font = True
+        if "style" in elem.attrib and SLIDE_DECK_FONT_RE.search(elem.attrib["style"]):
+            has_slide_deck_font = True
 
         # Check SVG visual anti-patterns on <rect> elements (schematics only)
         if generator == "schematic" and tag == "rect":
@@ -436,6 +450,22 @@ def audit_svg_file(path: Path, lang: str) -> FileAudit:
             fill = st.get("fill", "")
             rw = parse_length_to_css_px(elem.attrib.get("width")) or 0.0
             rh = parse_length_to_css_px(elem.attrib.get("height")) or 0.0
+
+            # Track rounded-corner card density (excluding full-canvas backgrounds and tiny masks)
+            is_canvas_bg = w_css > 0 and h_css > 0 and rw >= 0.9 * w_css and rh >= 0.9 * h_css
+            is_label_mask = fill in ("#ffffff", "#fff", "white") and st.get("stroke", "none") in ("", "none") and rh <= 24
+            if not is_canvas_bg and not is_label_mask and rw >= 45 and rh >= 22:
+                rx_val = parse_length_to_css_px(st.get("rx"))
+                ry_val = parse_length_to_css_px(st.get("ry"))
+                if rx_val is None and ry_val is not None:
+                    rx_val = ry_val
+                elif ry_val is None and rx_val is not None:
+                    ry_val = rx_val
+                r_corner = max(rx_val or 0.0, ry_val or 0.0)
+                if r_corner >= 3.0:
+                    rounded_boxes.append(r_corner)
+                if r_corner >= 6.0 and rw >= 55 and rh >= 24:
+                    heavily_rounded_boxes.append(r_corner)
 
             # Flag wide gray/pastel summary cards as P0; medium shaded boxes (e.g. matrix cells) as P1 advisory
             if fill in INFOGRAPHIC_GRAY_FILLS and rh >= 45:
@@ -497,16 +527,21 @@ def audit_svg_file(path: Path, lang: str) -> FileAudit:
                 )
             )
 
-    # 3. Decorative glyphs, inline footnote markers, bullets & duplicated figure titles
+    # 3. Decorative glyphs, inline footnote markers, internal footers, bullets & duplicated figure titles
     bullet_hits = 0
     deco_hits: set[str] = set()
     has_inline_note_mark = False
+    internal_footer_hits: List[str] = []
     for line in text_lines:
         if BULLET_LINE_RE.match(line):
             bullet_hits += 1
         for m in DECORATIVE_GLYPHS.finditer(line):
             deco_hits.add(m.group(0))
-        if FOOTNOTE_GLYPH_RE.search(line):
+        if lang == "zh" and re.match(r"^\s*(?:※\s*)?出典\s*[：:]", line):
+            pass  # Reported specifically by zh-source-style below
+        elif INTERNAL_FOOTER_RE.match(line):
+            internal_footer_hits.append(line[:40])
+        elif FOOTNOTE_GLYPH_RE.search(line):
             has_inline_note_mark = True
         if EMBEDDED_CAPTION_RE.match(line):
             issues.append(
@@ -534,12 +569,47 @@ def audit_svg_file(path: Path, lang: str) -> FileAudit:
                 f"Decorative / badge glyph(s) inside SVG ({joined_glyphs}). Use plain data & clean typography.",
             )
         )
+    if internal_footer_hits:
+        issues.append(
+            Issue(
+                "P1",
+                "internal-footer-note",
+                f"Found internal note/source footer inside SVG canvas ('{internal_footer_hits[0]}'). Move notes/sources below the manuscript caption.",
+            )
+        )
     if has_inline_note_mark:
         issues.append(
             Issue(
                 "P1",
                 "inline-note-mark",
                 "Found inline '※' note marker inside SVG; prefer moving explanatory notes below the manuscript caption.",
+            )
+        )
+
+    if len(rounded_boxes) >= 3 or len(heavily_rounded_boxes) >= 2:
+        max_rx = max(rounded_boxes + heavily_rounded_boxes)
+        issues.append(
+            Issue(
+                "P1",
+                "rounded-card-flowchart",
+                f"Detected {len(rounded_boxes)} rounded-corner box(es) (rx/ry >= 3, max={max_rx:g}) — avoid symmetrical rounded-card AI flowcharts; use sharp architectural swimlanes/control gates (rx=0–1).",
+            )
+        )
+    elif len(heavily_rounded_boxes) == 1:
+        issues.append(
+            Issue(
+                "P1",
+                "rounded-card-box",
+                f"Detected heavily rounded box (rx/ry={heavily_rounded_boxes[0]:g} >= 6) — prefer sharp rectangular architectural nodes (rx=0–1) over slide-deck cards.",
+            )
+        )
+
+    if lang == "zh" and has_slide_deck_font:
+        issues.append(
+            Issue(
+                "P1",
+                "slide-deck-font",
+                "Detected 'Microsoft YaHei' in SVG font-family — for scholarly Chinese serif figures, prefer 'Times New Roman' + 'Noto Serif SC' / 'Source Han Serif SC' / 'SimSun'.",
             )
         )
 
