@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](scripts/render_and_audit_svg.py)
 
-> 一个专注**「去 AI 味、出版级学术图表」**的 Agent Skill（与 [`paper-final-auditor`](https://github.com/xmdongju/paper-final-auditor) 配套使用）。固化经济/会计/管理/社科实证论文默认绘图规范（`思源宋体` + `Times New Roman` + 纯白 `#FFFFFF` + 低饱和色盲安全配色 + `SVG + PDF + 600 DPI PNG` 三件套），结合科研可视化工程规范与真实中日英论文绘图踩坑经验，让 AI 产出的论文配图真正像人类学者用 **Matplotlib / R + Illustrator** 绘制的期刊图，而不是灰底卡片或圆角方框堆砌的 PPT 信息图。
+> 一个专注**「去 AI 味、出版级学术图表」**的 Agent Skill（与 [`paper-final-auditor`](https://github.com/xmdongju/paper-final-auditor) 配套使用）。固化经济/会计/管理/社科实证论文默认绘图规范（`思源宋体` + `Times New Roman` + 纯白 `#FFFFFF` + `K-Dense-AI` `OKABE_ITO_ON_WHITE` 色盲安全配色 + `SVG + PDF + 600 DPI PNG` 三件套），结合科研可视化工程规范与真实中日英论文绘图踩坑经验，让 AI 产出的论文配图真正像人类学者用 **Matplotlib / R + Illustrator / TikZ** 绘制的期刊图，而不是灰底/粉彩卡片或圆角方框堆砌的 PPT 信息图。
 >
 > **English**: An agent skill for crafting publication-grade, de-AIed academic figures (`SVG + PDF + 600 DPI PNG` + `3x` SVG visual QA) across Chinese, Japanese, and English scholarly papers. Codifies the Economics / Accounting / Management / Social Science serif default (`Times New Roman` + `Noto Serif SC` / `Source Han Serif SC` / `SimSun`), dual-track rendering, anti-AI-smell rules, honest data encoding, CJK academic orthography, and automated preflight auditing.
 
@@ -13,7 +13,7 @@
 
 普通 AI 画论文配图时，即使要求“极简学术风”，依然会反复掉进以下典型陷阱：
 
-1. **PPT 字体与圆角卡片病（Slide-Deck & Rounded-Card Smell）**：在经管/社科学术论文里误用粗黑 `Microsoft YaHei`（微软雅黑），或在概念/机理流程图中批量堆砌 `rx >= 3` 的对称圆角两行卡片；应改用 **`Times New Roman` + `思源宋体`（常规字重，仅 `(a)`/`(b)` 面板标题微加粗）**，机理图改用**直角建筑泳道与控制闸门线稿**；
+1. **PPT 粉彩卡片、彩色顶条与圆角卡片病（Slide-Deck & Pastel-Card Smell）**：在经管/社科学术论文里误用粗黑 `Microsoft YaHei`（微软雅黑），或在概念/流程图中塞满浅蓝/浅绿/浅粉等**粉彩底色卡片 + 粗彩色顶条**与 `rx >= 3` 对称圆角框；应改用 **`Times New Roman` + `思源宋体`（常规字重，仅 `(a)`/`(b)` 面板标题微加粗）**，概念/流程图严守 **纯 `#FFFFFF` TikZ/岩波线稿风格（`rx="0"`–`"1"`、`#000000` 细边框、零粉彩底、零彩色顶条）**；
 2. **图内夹带注释与冗余双标**：把本应放在图题下方的 `注：...` / `出典：...` / `Source:` 塞进画布内部，或同时保留**图例框 + 完整系列名直接标注**造成双倍重复；
 3. **信息图卡片病与海报套壳病**：在统计图下面塞灰底要点框（`#FAFAFA` + `・` 列表、`空間帰結：`、`結論：`、`※注：`），或整篇论文多张图全套同一宽幅双栏黑白大框模板；
 4. **滥用大粗柱状图与手写假 SVG**：2–9 组跨经济体/指标比较也硬画巨型粗柱状图，甚至用手工 SVG 拼出不等距时间轴或错误分母轴；实证回归应优先使用**系数点估与置信区间图（dot-and-CI）**，少量类别比较优先使用 **Cleveland 点图 / 细棒棒糖图**，且所有定量图强制走 Matplotlib/R；
@@ -25,10 +25,10 @@
 
 - **默认样式预设（[`econ-mgmt-serif-cjk.mplstyle`](resources/econ-mgmt-serif-cjk.mplstyle)）**：
   - 纯白 `#FFFFFF` 背景；中文 **`思源宋体`**（`Noto Serif SC` / `Source Han Serif SC`，回退 `SimSun`），英文/数字 **`Times New Roman`**，公式 **`STIX`**（`axes.unicode_minus: False`）；
-  - 常规字重（仅 `(a)`/`(b)` 面板标题微加粗），`8.5–9.5 pt` 印刷字号，内向刻度（`in`），`0.75 pt` `#111111` L 形单侧坐标轴（去顶右框线），按需浅灰虚线网格（`#E2E2E2`, `0.45 pt`, `--`），NPG / Paul Tol 低饱和色盲安全配色循环（`#2A5C8A`, `#B83A2D`, `#2E8B77`, `#4B5563`, `#D97706`）+ 线型循环（浅底辅助填充优先用 `#E6ECF2` 配细 `#94A3B8` 边框，避免灰底配粗黑框）；
+  - 常规字重（仅 `(a)`/`(b)` 面板标题微加粗），`8.5–9.5 pt` 印刷字号，内向刻度（`in`），`0.65 pt` `#000000` L 形单侧坐标轴（去顶右框线），默认关闭网格（`axes.grid: False`，仅点图等按需加 `#D9D9D9`, `0.45 pt`, `--` 水平导引线），严格采用上游 `K-Dense-AI` **`OKABE_ITO_ON_WHITE`** 色盲安全循环（`#0072B2`, `#D55E00`, `#009E73`, `#CC79A7`, `#000000`）+ 线型循环（未高亮对照组使用纯灰阶 `#555555` / `#888888` / `#D9D9D9` / `#EFEFEF` 或空心 `#FFFFFF`）；
   - 统一输出 **`SVG + PDF + 600 DPI PNG`**（`savefig.dpi: 600`、`svg.fonttype: path`、`pdf.fonttype: 42`），并保留可复现脚本与清洗后原始数据，图注与 `资料来源：` 置于图题下方 `8–9 pt`（绝不塞入画布内部）。
 - **Track A（定量数据图）**：回归系数点估与 CI 图、Cleveland 点图、事件研究/时间序列、发散边际效应图、散点/柱状图 → **强制使用 `matplotlib` 导出**（默认 `econ-mgmt-serif-cjk.mplstyle`；纯黑白日文地理/激光打印用 [`academic-mono-cjk.mplstyle`](resources/academic-mono-cjk.mplstyle)；CNS 彩刊用 [`nature-clean.mplstyle`](resources/nature-clean.mplstyle)）。
-- **Track B（概念机理 / 制度流程线稿）**：治理控制闸门、制度泳道、四象限矩阵、空间断面与扩散模式 → **高留白直角线稿 SVG**（`rx="0"`–`"1"`，起手模板见 [`svg-schematic-starter.svg`](resources/svg-schematic-starter.svg)），文字减量 70%+，零圆角卡片群、零图内注释脚栏。
+- **Track B（概念机理 / 制度流程线稿）**：治理控制闸门、制度泳道、四象限矩阵、递进时间轴 → **纯 `#FFFFFF` TikZ / 岩波线稿 SVG**（`rx="0"`–`"1"`，起手模板见 [`svg-schematic-starter.svg`](resources/svg-schematic-starter.svg)），文字减量 70%+，零粉彩底卡片、零粗彩色顶条、零圆角卡片群、零图内注释脚栏。
 - **四阶闭环验证**：数据/口径与可复现核验 → 静态脚本反 AI 味与正字法预检（`scripts/render_and_audit_svg.py`） → `600 DPI` / `3x` 高清 PNG 渲染 → 逐图像素级视觉验收与复修。
 
 ---

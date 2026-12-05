@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Paper Figure Craft — Architectural Line-Art & Control-Gate SVG Starter (Track B)
+  Paper Figure Craft — Pure-White TikZ / Kodansha Line-Art SVG Starter (Track B)
   Rules enforced:
+    - Pure #FFFFFF nodes ONLY (zero pastel tinted cards, zero thick colored top accent strips)
     - Zero poster frame bars, zero #FAFAFA bullet summary boxes, zero decorative icons
     - Zero rounded-card AI flowcharts (keep sharp architectural boxes rx="0"–"1" & swimlanes/gates)
     - Zero internal "注："/"出典："/"Source:" footers inside the SVG canvas (place below manuscript caption)
     - Content-driven canvas aspect ratio (adjust width/height/viewBox per figure)
-    - Restrained NPG / Paul Tol muted palette (#1F2328, #2A5C8A, #B83A2D, #2E8B77, #4B5563, #FFFFFF)
+    - Verbatim K-Dense-AI OKABE_ITO_ON_WHITE accents (#000000 ink/borders, #0072B2 primary gate, #D55E00 focal/bypass, #555555 muted, #FFFFFF interior)
     - 100% opaque #FFFFFF label masks (never translucent) when labels cross lines
     - Econ/Mgmt/Social Science serif chain: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif
     - (For Japanese geography / CNS sans-serif track, switch CSS font-family to 'Arial', 'Yu Gothic', 'Noto Sans JP', sans-serif; never use Microsoft YaHei on scholarly serif figures)
@@ -14,17 +15,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220">
   <defs>
     <style>
-      .panel-hdr { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 12px; font-weight: 700; fill: #111111; }
-      .node-ttl  { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 11px; font-weight: 400; fill: #111111; }
+      .panel-hdr { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .node-ttl  { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 11px; font-weight: 400; fill: #000000; }
       .node-sub  { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 9.5px; font-weight: 400; fill: #444444; }
-      .edge-lbl  { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 9.5px; font-weight: 400; fill: #222222; }
+      .edge-lbl  { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 9.5px; font-weight: 400; fill: #111111; }
       .axis-lbl  { font-family: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'Noto Serif JP', 'Yu Mincho', serif; font-size: 9px; font-weight: 400; fill: #555555; }
     </style>
     <marker id="arr-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.8 L 9 5 L 1 8.2 z" fill="#111111"/>
+      <path d="M 1 1.8 L 9 5 L 1 8.2 z" fill="#000000"/>
     </marker>
     <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 1 1.8 L 9 5 L 1 8.2 z" fill="#4B5563"/>
+      <path d="M 1 1.8 L 9 5 L 1 8.2 z" fill="#555555"/>
     </marker>
   </defs>
 
@@ -34,29 +35,29 @@
   <!-- Concise panel header (never duplicate manuscript "Figure N" caption here) -->
   <text x="24" y="26" class="panel-hdr">(a) Institutional Control Gate vs. Operational Execution</text>
 
-  <!-- Left zone: Architectural node (sharp corner rx="0") -->
-  <rect x="36" y="72" width="168" height="72" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <!-- Left zone: Pure #FFFFFF architectural node (sharp corner rx="0") -->
+  <rect x="36" y="72" width="168" height="72" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.0"/>
   <text x="120" y="102" text-anchor="middle" class="node-ttl">Operating Division</text>
   <text x="120" y="121" text-anchor="middle" class="node-sub">Proposal &amp; measurement</text>
 
-  <!-- Dashed governance/control boundary (kept strictly clear of labels) -->
-  <line x1="360" y1="44" x2="360" y2="196" stroke="#2A5C8A" stroke-width="1.05" stroke-dasharray="5,4"/>
+  <!-- Dashed governance/control boundary (Okabe-Ito Blue, kept strictly clear of labels) -->
+  <line x1="360" y1="44" x2="360" y2="196" stroke="#0072B2" stroke-width="1.0" stroke-dasharray="5,4"/>
   <!-- 100% opaque white mask behind boundary label -->
   <rect x="298" y="176" width="124" height="18" fill="#FFFFFF"/>
   <text x="360" y="189" text-anchor="middle" class="axis-lbl">Control-gate boundary</text>
 
-  <!-- Right node: Independent Gatekeeper (sharp corner rx="0", dashed muted border) -->
-  <rect x="516" y="72" width="168" height="72" rx="0" fill="#FFFFFF" stroke="#2A5C8A" stroke-width="1.0" stroke-dasharray="4,3"/>
+  <!-- Right node: Independent Gatekeeper (pure #FFFFFF fill, sharp corner rx="0", dashed Okabe-Ito Blue border) -->
+  <rect x="516" y="72" width="168" height="72" rx="0" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.0" stroke-dasharray="4,3"/>
   <text x="600" y="102" text-anchor="middle" class="node-ttl">Certification Unit</text>
   <text x="600" y="121" text-anchor="middle" class="node-sub">Direct test &amp; sign-off</text>
 
-  <!-- Forward flow arrow (solid) -->
-  <line x1="212" y1="94" x2="506" y2="94" stroke="#111111" stroke-width="1.2" marker-end="url(#arr-solid)"/>
+  <!-- Forward flow arrow (solid #000000) -->
+  <line x1="212" y1="94" x2="506" y2="94" stroke="#000000" stroke-width="1.15" marker-end="url(#arr-solid)"/>
   <rect x="290" y="72" width="140" height="16" fill="#FFFFFF"/>
   <text x="360" y="84" text-anchor="middle" class="edge-lbl">Formal submission</text>
 
-  <!-- Reverse feedback arrow (muted dashed) -->
-  <line x1="506" y1="126" x2="212" y2="126" stroke="#4B5563" stroke-width="1.05" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/>
+  <!-- Reverse feedback arrow (muted dashed #555555) -->
+  <line x1="506" y1="126" x2="212" y2="126" stroke="#555555" stroke-width="1.0" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/>
   <rect x="292" y="132" width="136" height="16" fill="#FFFFFF"/>
   <text x="360" y="144" text-anchor="middle" class="edge-lbl">Audit trace / rejection</text>
 </svg>

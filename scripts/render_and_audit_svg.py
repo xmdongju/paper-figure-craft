@@ -329,6 +329,34 @@ def parse_length_to_css_px(raw: Optional[str]) -> Optional[float]:
     return None
 
 
+def parse_css_rgb(color: str) -> Optional[Tuple[int, int, int]]:
+    c = color.strip().lower()
+    if not c or c in ("none", "transparent"):
+        return None
+    if c == "white":
+        return (255, 255, 255)
+    if c == "black":
+        return (0, 0, 0)
+    if c.startswith("#"):
+        hex_part = c[1:]
+        if len(hex_part) == 3 and all(ch in "0123456789abcdef" for ch in hex_part):
+            return (
+                int(hex_part[0] * 2, 16),
+                int(hex_part[1] * 2, 16),
+                int(hex_part[2] * 2, 16),
+            )
+        if len(hex_part) == 6 and all(ch in "0123456789abcdef" for ch in hex_part):
+            return (
+                int(hex_part[0:2], 16),
+                int(hex_part[2:4], 16),
+                int(hex_part[4:6], 16),
+            )
+    m = re.match(r"^\s*rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)\s*$", c)
+    if m:
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    return None
+
+
 def parse_style_map(elem: ET.Element) -> Dict[str, str]:
     style_map: Dict[str, str] = {}
     style_str = elem.attrib.get("style", "")
@@ -427,9 +455,12 @@ def audit_svg_file(path: Path, lang: str) -> FileAudit:
         )
 
     # Extract visible text blocks from <text> elements and check schematic geometry/fonts
+    parent_map = {child: parent for parent in root.iter() for child in parent}
     text_lines: List[str] = []
     rounded_boxes: List[float] = []
     heavily_rounded_boxes: List[float] = []
+    pastel_fills: List[str] = []
+    rect_boxes: List[Tuple[int, float, float, float, float, str, Optional[Tuple[int, int, int]]]] = []
     has_slide_deck_font = False
     for elem in root.iter():
         tag = local_tag(elem.tag)
@@ -448,12 +479,17 @@ def audit_svg_file(path: Path, lang: str) -> FileAudit:
         if generator == "schematic" and tag == "rect":
             st = parse_style_map(elem)
             fill = st.get("fill", "")
+            rx_coord = parse_length_to_css_px(elem.attrib.get("x")) or 0.0
+            ry_coord = parse_length_to_css_px(elem.attrib.get("y")) or 0.0
             rw = parse_length_to_css_px(elem.attrib.get("width")) or 0.0
             rh = parse_length_to_css_px(elem.attrib.get("height")) or 0.0
+            rgb = parse_css_rgb(fill)
 
             # Track rounded-corner card density (excluding full-canvas backgrounds and tiny masks)
             is_canvas_bg = w_css > 0 and h_css > 0 and rw >= 0.9 * w_css and rh >= 0.9 * h_css
             is_label_mask = fill in ("#ffffff", "#fff", "white") and st.get("stroke", "none") in ("", "none") and rh <= 24
+            if not is_canvas_bg:
+                rect_boxes.append((id(parent_map.get(elem)), rx_coord, ry_coord, rw, rh, fill, rgb))
             if not is_canvas_bg and not is_label_mask and rw >= 45 and rh >= 22:
                 rx_val = parse_length_to_css_px(st.get("rx"))
                 ry_val = parse_length_to_css_px(st.get("ry"))
@@ -468,8 +504,10 @@ def audit_svg_file(path: Path, lang: str) -> FileAudit:
                     heavily_rounded_boxes.append(r_corner)
 
             # Flag wide gray/pastel summary cards as P0; medium shaded boxes (e.g. matrix cells) as P1 advisory
+            already_flagged_fill = False
             if fill in INFOGRAPHIC_GRAY_FILLS and rh >= 45:
                 if rw >= 320:
+                    already_flagged_fill = True
                     issues.append(
                         Issue(
                             "P0",
@@ -478,6 +516,7 @@ def audit_svg_file(path: Path, lang: str) -> FileAudit:
                         )
                     )
                 elif rw >= 160:
+                    already_flagged_fill = True
                     issues.append(
                         Issue(
                             "P1",
@@ -485,6 +524,12 @@ def audit_svg_file(path: Path, lang: str) -> FileAudit:
                             f"Medium shaded box ({int(rw)}x{int(rh)}, fill={fill}) — confirm it is a matrix/zone highlight, not a prose card.",
                         )
                     )
+
+            # Flag pastel-tinted chromatic card fills in Track B diagrams (enforce pure #FFFFFF TikZ/line-art nodes)
+            if not is_canvas_bg and not is_label_mask and not already_flagged_fill and rw >= 50 and rh >= 24 and rgb is not None:
+                chroma = max(rgb) - min(rgb)
+                if min(rgb) >= 185 and chroma >= 5:
+                    pastel_fills.append(fill)
 
             # Flag translucent white label masks that let dashed lines bleed through
             if fill in ("#ffffff", "#fff", "white"):
@@ -612,6 +657,45 @@ def audit_svg_file(path: Path, lang: str) -> FileAudit:
                 "Detected 'Microsoft YaHei' in SVG font-family — for scholarly Chinese serif figures, prefer 'Times New Roman' + 'Noto Serif SC' / 'Source Han Serif SC' / 'SimSun'.",
             )
         )
+
+    if pastel_fills:
+        sample = ", ".join(sorted(set(pastel_fills))[:4])
+        issues.append(
+            Issue(
+                "P1",
+                "pastel-card-fill",
+                f"Detected {len(pastel_fills)} pastel-tinted card fill(s) ({sample}) — Track B diagrams should use pure #FFFFFF TikZ/Kodansha line-art nodes instead of pastel-tinted cards.",
+            )
+        )
+
+    if generator == "schematic" and rect_boxes:
+        top_strip_fills: List[str] = []
+        for idx_s, (spid, sx, sy, sw, sh, sfill, srgb) in enumerate(rect_boxes):
+            if srgb is None or (max(srgb) - min(srgb)) < 15:
+                continue
+            if not (sw >= 50 and 1.5 <= sh <= 12.0 and sw / sh >= 5.0):
+                continue
+            has_host_card = any(
+                idx_c != idx_s
+                and cpid == spid
+                and ch >= 24.0
+                and abs(sx - cx) <= 3.0
+                and abs(sy - cy) <= 3.0
+                and abs(sw - cw) <= 6.0
+                for idx_c, (cpid, cx, cy, cw, ch, _, _) in enumerate(rect_boxes)
+            )
+            is_standalone_bar = sw >= 80.0 and 2.0 <= sh <= 10.0 and (sw / sh) >= 8.0 and (max(srgb) - min(srgb)) >= 25
+            if has_host_card or is_standalone_bar:
+                top_strip_fills.append(sfill)
+        if top_strip_fills:
+            sample = ", ".join(sorted(set(top_strip_fills))[:4])
+            issues.append(
+                Issue(
+                    "P1",
+                    "colored-top-strip",
+                    f"Detected {len(top_strip_fills)} thick colored accent strip(s) ({sample}) — remove slide-deck card header bars and use pure #FFFFFF TikZ/line-art rectangles.",
+                )
+            )
 
     # 4. Scattered inline citation tags
     cite_hits = INLINE_CITE_RE.findall(all_text)

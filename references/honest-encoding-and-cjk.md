@@ -21,8 +21,13 @@ Synthesized from Claus Wilke's *Fundamentals of Data Visualization*, `K-Dense-AI
    - Never add `.0` to integers reported as whole numbers in the source (`+14`, `-15`, `-18`, not `+14.0`). Distinguish relative `%` from percentage points (`%pt` / `个百分点` / `%ポイント`).
 6. **Temporal & Causal Scope Honesty**:
    - Never plot an older survey or concurrent corporate disclosure (e.g., succession date coinciding with a mid-term plan or compliance sanction) to imply single-factor causal attribution. State scope boundaries cleanly in the panel label or caption note.
-7. **Redundant Accessibility Encoding**:
-   - Never rely solely on hue. Pair refined colorblind-safe colors (`#2A5C8A`, `#B83A2D`, `#2E8B77`, `#4B5563`, `#D97706`) with distinct linestyles (`-`, `--`, `-.`, `:`), marker shapes (`o`, `s`, `^`, `D`), or hollow vs. filled faces so every figure prints crisply in grayscale and stays legible under deuteranopia/protanopia.
+7. **Redundant Accessibility Encoding & Verbatim Upstream Palettes**:
+   - Never rely solely on hue. Pair verbatim `K-Dense-AI` / `SciencePlots` colorblind-safe palettes with distinct linestyles (`-`, `--`, `-.`, `:`), marker shapes (`o`, `s`, `^`, `D`), or hollow `#FFFFFF` vs. filled faces so every figure prints crisply in grayscale and stays legible under deuteranopia/protanopia.
+   - **NEVER invent ad-hoc marketing hexes.** Use verbatim `K-Dense-AI/scientific-agent-skills` `color_palettes.py` palettes (`#FFFFFF` background):
+     - **`OKABE_ITO_ON_WHITE` (Default — Wong, *Nature Methods* 8, 441, 2011; ≥ 3:1 WCAG contrast on `#FFFFFF`)**: `['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#000000']` (Blue, Vermillion, Bluish Green, Reddish Purple, Black), paired with pure neutral grayscale `['#555555', '#888888', '#D9D9D9', '#EFEFEF']` for unhighlighted comparators.
+     - **`TOL_HIGH_CONTRAST` (2–3 high-contrast series)**: `['#004488', '#DDAA33', '#BB5566']`.
+     - **`TOL_BRIGHT` (up to 7 qualitative categories)**: `['#4477AA', '#EE6677', '#228833', '#CCBB44', '#66CCEE', '#AA3377', '#BBBBBB']`.
+     - **`TOL_MUTED` (up to 9 qualitative categories)**: `['#CC6677', '#332288', '#DDCC77', '#117733', '#88CCEE', '#882255', '#44AA99', '#999933', '#AA4499']`.
 8. **Reproducibility Discipline**:
    - Retain clean, reproducible plotting scripts alongside verified raw/cleaned datasets (e.g., UTF-8 / `utf-8-sig` CSVs and coordinate logs), run Python with `-B` (`--no-bytecode`) and write QA previews strictly to a temporary folder so `__pycache__` and scratch PNGs never pollute manuscript or vault directories.
 

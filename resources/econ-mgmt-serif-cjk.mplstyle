@@ -1,7 +1,8 @@
 # Economics / Accounting / Management / Social Science Serif + CJK Stylesheet
 # Part of paper-figure-craft (https://github.com/xmdongju/paper-figure-craft)
-# Aligned with SciencePlots, Nicolas Rougier's Scientific Visualization, and JFE/JCF/China Econ & Mgmt conventions.
-# Designed for pure #FFFFFF print & publication: Times New Roman (Latin/numerals) + Noto Serif SC / Source Han Serif SC / SimSun (CJK).
+# Aligned with K-Dense-AI/scientific-agent-skills (publication.mplstyle & color_palettes.py),
+# garrettj403/SciencePlots, Nicolas Rougier's Scientific Visualization, and JFE/JCF/China Econ & Mgmt norms.
+# Pure #FFFFFF print & publication: Times New Roman (Latin/numerals) + Noto Serif SC / Source Han Serif SC / SimSun (CJK).
 
 # --- Physical Figure Dimensions (set at creation time; override e.g. 5.8, 3.2 single or 8.8, 3.2 2-panel) ---
 figure.figsize: 5.8, 3.2
@@ -20,19 +21,19 @@ font.weight: normal
 font.size: 9.0
 mathtext.fontset: stix
 axes.unicode_minus: False
-text.color: 111111
+text.color: 000000
 
-# --- Axes & Spines (L-shaped journal despine, 0.75 pt #111111) ---
+# --- Axes & Spines (K-Dense-AI publication.mplstyle L-shaped despine, 0.65 pt #000000) ---
 axes.facecolor: white
-axes.edgecolor: 111111
-axes.linewidth: 0.75
+axes.edgecolor: 000000
+axes.linewidth: 0.65
 axes.spines.top: False
 axes.spines.right: False
 axes.spines.left: True
 axes.spines.bottom: True
 axes.axisbelow: True
 axes.grid: False
-axes.labelcolor: 111111
+axes.labelcolor: 000000
 axes.labelsize: 9.0
 axes.labelweight: normal
 axes.labelpad: 4.5
@@ -40,38 +41,43 @@ axes.titlesize: 9.5
 axes.titleweight: bold
 axes.titlepad: 6.5
 
-# --- Refined NPG / Paul Tol Muted Colorblind-Safe Cycle + Redundant Linestyle Cycle ---
-# Steel-cobalt blue (#2A5C8A), warm crimson (#B83A2D), sage-teal (#2E8B77), slate (#4B5563), amber (#D97706).
-# For light secondary fills (e.g., stacked bars), pair #E6ECF2 with thin #94A3B8 (0.6pt) edges, not heavy black borders.
-axes.prop_cycle: (cycler('color', ['2A5C8A', 'B83A2D', '2E8B77', '4B5563', 'D97706']) + cycler('linestyle', ['-', '--', '-.', ':', (0, (5, 1.5, 1.2, 1.5))]))
+# --- Verbatim K-Dense-AI OKABE_ITO_ON_WHITE Palette + Redundant Linestyle Cycle ---
+# Wong (Nature Methods 8, 441, 2011) / K-Dense-AI color_palettes.py (>= 3:1 WCAG contrast on #FFFFFF):
+#   0072B2 (Blue), D55E00 (Vermillion), 009E73 (Bluish Green), CC79A7 (Reddish Purple), 000000 (Black).
+# Alternative SciencePlots / Paul Tol palettes documented in references/honest-encoding-and-cjk.md:
+#   TOL_HIGH_CONTRAST: ['004488', 'DDAA33', 'BB5566']
+#   TOL_BRIGHT:        ['4477AA', 'EE6677', '228833', 'CCBB44', '66CCEE', 'AA3377', 'BBBBBB']
+#   TOL_MUTED:         ['CC6677', '332288', 'DDCC77', '117733', '88CCEE', '882255', '44AA99', '999933', 'AA4499']
+# For unhighlighted comparators or secondary fills use pure grayscale (#555555, #888888, #D9D9D9, #EFEFEF) or hollow #FFFFFF.
+axes.prop_cycle: (cycler('color', ['0072B2', 'D55E00', '009E73', 'CC79A7', '000000']) + cycler('linestyle', ['-', '--', '-.', ':', (0, (5, 1.5, 1.2, 1.5))]))
 
-# --- Inward Ticks ---
+# --- Inward Ticks (SciencePlots convention) ---
 xtick.direction: in
 ytick.direction: in
-xtick.color: 111111
-ytick.color: 111111
+xtick.color: 000000
+ytick.color: 000000
 xtick.labelsize: 8.5
 ytick.labelsize: 8.5
 xtick.major.size: 3.5
-xtick.major.width: 0.75
+xtick.major.width: 0.65
 xtick.major.pad: 3.5
 xtick.minor.size: 2.0
-xtick.minor.width: 0.55
+xtick.minor.width: 0.5
 ytick.major.size: 3.5
-ytick.major.width: 0.75
+ytick.major.width: 0.65
 ytick.major.pad: 3.5
 ytick.minor.size: 2.0
-ytick.minor.width: 0.55
+ytick.minor.width: 0.5
 
 # --- Lines, Markers & Patches ---
 lines.linewidth: 1.35
 lines.markersize: 4.5
 lines.markeredgewidth: 0.85
-patch.linewidth: 0.75
-patch.edgecolor: 111111
+patch.linewidth: 0.65
+patch.edgecolor: 000000
 
-# --- Optional Subtle Gray Grid (off by default; enable per-axis with ax.grid(axis='y') or ax.grid(axis='x')) ---
-grid.color: E2E2E2
+# --- Optional Subtle Gray Grid (off by default; enable per-axis only when reading values e.g. Cleveland dot stems) ---
+grid.color: D9D9D9
 grid.linewidth: 0.45
 grid.linestyle: --
 grid.alpha: 0.85
